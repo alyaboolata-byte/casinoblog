@@ -16,10 +16,10 @@ jobs:
           test "$(grep -c '<loc>' sitemap.xml)" -eq 16
           test -f index.html
       - name: Create static archive
-        run: tar --exclude=.git --exclude=.github --exclude=hostup-site.tar.gz -czf hostup-site.tar.gz .
+        run: tar --exclude=.git --exclude=.github -czf "$RUNNER_TEMP/hostup-site.tar.gz" .
       - uses: actions/upload-artifact@v4
         with:
           name: hostup-site
-          path: hostup-site.tar.gz
+          path: ${{ runner.temp }}/hostup-site.tar.gz
           if-no-files-found: error
           retention-days: 7
