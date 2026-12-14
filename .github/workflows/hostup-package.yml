@@ -1,0 +1,25 @@
+name: HostUp package
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate focused sitemap
+        run: |
+          test "$(grep -c '<loc>' sitemap.xml)" -eq 16
+          test -f index.html
+      - name: Create static archive
+        run: tar --exclude=.git --exclude=.github -czf hostup-site.tar.gz .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hostup-site
+          path: hostup-site.tar.gz
+          if-no-files-found: error
+          retention-days: 7
